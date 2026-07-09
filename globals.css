@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Respondent — the accent script. Drop Respondent.woff2 into /public/fonts
+   and it activates automatically; until then the site falls back to a
+   similar handwritten script loaded from Google Fonts. */
+@font-face {
+  font-family: "Respondent";
+  src: url("/fonts/Respondent.woff2") format("woff2"),
+       url("/fonts/Respondent.woff") format("woff");
+  font-display: swap;
+  font-weight: 400;
+}
+
+:root {
+  --blush: #ffcdce;
+  --cream: #fffdf9;
+  --ink: #222222;
+  --beige: #efe7da;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--ink);
+}
+
+/* Eyebrow label — quiet, tracked-out, all caps */
+.eyebrow {
+  @apply text-[11px] uppercase tracking-widest2 text-ink/50 font-medium;
+}
+
+/* Editorial display sizing */
+.display {
+  @apply font-sans font-light leading-[1.04] tracking-tight;
+}
+
+/* Underline that draws in on hover — the twist gesture, kept quiet */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[13px] uppercase tracking-widest2 font-medium transition-colors duration-300 rounded-full;
+}
+.btn-solid {
+  @apply bg-ink text-cream hover:bg-ink/80;
+}
+.btn-ghost {
+  @apply border border-current text-current hover:bg-cream hover:text-ink hover:border-cream;
+}
+.btn-blush {
+  @apply bg-blush text-ink hover:bg-ink hover:text-cream;
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Image hover — slow, luxurious zoom */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.045);
+}
